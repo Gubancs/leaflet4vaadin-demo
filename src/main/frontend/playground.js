@@ -104,18 +104,20 @@ class MapPlayground extends HTMLElement {
           <path fill="#63d2b0" stroke="white" stroke-width="1.5" d="M1 14 20 4l19 10-19 10Z"/>
           <path d="M12 16q9-2 15-6-4 7-15 6" fill="#075d50"/></svg>Leaflet<b>4</b>Vaadin</a>
         <div class="version">v1.0.0</div>
-        <nav><a href="https://vaadin.com/directory/component/leaflet4vaadin" target="_blank" rel="noopener">Vaadin Directory ${icon('external')}</a>
+        <nav><a href="./editor" class="open-editor" router-ignore>${icon('tools')} Draw &amp; edit</a>
+          <a class="directory" href="https://vaadin.com/directory/component/leaflet4vaadin" target="_blank" rel="noopener">Vaadin Directory ${icon('external')}</a>
           <a href="${project}" target="_blank" rel="noopener">GitHub ${icon('external')}</a>
           ${control('moon','Toggle dark mode')}</nav>
       </header>
       <aside>
-        <div class="kicker">Map playground</div>
+        <div class="kicker">Vaadin playground</div>
         <h1>Budapest</h1>
         <div class="country">${icon('markers')} Hungary <span>·</span> 47.501° N &nbsp;19.041° E</div>
         <div class="examples" role="group" aria-label="Map examples">
           ${Object.entries(examples).map(([id,[label]]) => `<button data-example="${id}">${icon(id)}<span>${label}</span></button>`).join('')}
         </div>
-        <div class="info"><h2></h2><p></p><button class="source" data-action="code">${icon('code')} View Java code</button></div>
+        <div class="info"><small class="step"></small><h2></h2><p></p><button class="source" data-action="code">${icon('code')} View Java code</button></div>
+        <a class="tools-editor" href="./editor" router-ignore>Open Leaflet.draw editor ${icon('external')}</a>
         <footer><span></span><small class="runtime">Leaflet · Vaadin Flow</small></footer>
       </aside>
       <div class="basemap" role="group" aria-label="Basemap">
@@ -159,7 +161,8 @@ class MapPlayground extends HTMLElement {
         return;
       }
       shell.querySelector('.reading strong').textContent = 'Z ' + zoom;
-      shell.querySelector('.reading span').textContent = lat.toFixed(5) + '° N   ' + lng.toFixed(5) + '° E';
+      shell.querySelector('.reading span').textContent = Math.abs(lat).toFixed(5) + (lat < 0 ? '° S   ' : '° N   ')
+          + Math.abs(lng).toFixed(5) + (lng < 0 ? '° W' : '° E');
     });
     for (const key of ['activeExample','streetMap']) {
       if (Object.hasOwn(this,key)) {
@@ -202,6 +205,8 @@ class MapPlayground extends HTMLElement {
     if (!this.#rendered) return;
     this.querySelector('[data-action="save"]').hidden = this.#streets;
     const [, title, description, code] = examples[this.#example];
+    const step = Object.keys(examples).indexOf(this.#example) + 1;
+    this.querySelector('.step').textContent = 'EXAMPLE 0' + step + ' / 0' + Object.keys(examples).length;
     this.querySelector('.info h2').textContent = title;
     this.querySelector('.info p').textContent = description;
     this.querySelector('code').textContent = code;

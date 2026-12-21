@@ -34,11 +34,11 @@ async function smoke(engine, mobile) {
     assert.match(await page.locator('#sample').innerText(),/class PinsView/);
     await button('Tools').click();
     await page.getByRole('searchbox').fill('castle');
-    await button('Buda Castle').click();
+    await page.locator('.l4v-results').getByRole('button',{name:'Buda Castle'}).click();
     await page.locator('.leaflet-popup-content').filter({hasText:'Buda Castle'}).waitFor();
     await button('Heatmap').click();
     await page.locator('#demo-map canvas').waitFor();
-    await page.getByRole('link',{name:'Open playground'}).click();
+    await page.getByRole('link',{name:'Open Vaadin demo',exact:true}).first().click();
     await page.waitForURL('**/playground');
     try {
       await pins.nth(4).waitFor();
@@ -111,7 +111,7 @@ async function smoke(engine, mobile) {
     await button('View GeoJSON').click();
     await page.getByText('Draw a line, polygon or rectangle on the map.').waitFor();
     await button('Close details').click({timeout:5000});
-    await page.locator('.l4v-pin').click();
+    await page.locator('.l4v-pin').click({timeout:5000});
     await button('Show coordinates').click();
     await page.getByText('Buda Castle · 47.4961, 19.0396').waitFor();
     await button('Close details').click();

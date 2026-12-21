@@ -314,3 +314,8 @@ details[open] summary {padding-bottom:8px}
   .fund span {display:none}
   .switcher button {font-size:12px}
 }
+.top-demo {display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:14px;font-weight:650;white-space:nowrap}
+.top-demo .icon {width:15px}
+@media(max-width:1220px){.top-demo{display:none}}
+@media(max-width:550px){.hero-actions a{padding:0 13px;font-size:14px;gap:7px}}
+@media(max-width:380px){.hero-actions a{padding:0 11px;font-size:13px}.hero-actions .quiet .icon{display:none}}

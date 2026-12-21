@@ -163,6 +163,9 @@
       if(document.body.classList.contains('expanded')) enlarge(false);
     }
   });
+  if (!standalone || location.hostname === 'leaflet4vaadin.gaborkokeny.com') {
+    all('.live-demo').forEach(a => a.href = './playground');
+  }
   if (!standalone && location.protocol !== 'file:') {
     $('#editor-link').href = './editor';
     $('#editor-link').firstChild.textContent = 'Open Leaflet.draw editor ';
