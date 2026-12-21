@@ -50,6 +50,10 @@ bash e2e/check.sh
 - `target/screenshots` contains full UI captures from the live server. To test an existing deployment, set `DEMO_URL` and run `node e2e/live.cjs`.
 - The [workflow](.github/workflows/verify.yml) publishes test output and the verified production artifact. The run summary identifies the source of the component. A manual run on master also publishes the version in the demo POM, with checksums, screenshots and a matching Container Manager configuration.
 
+### Check a deployment from outside the home network
+
+Run [Check public playground](https://github.com/Gubancs/leaflet4vaadin-demo/actions/workflows/public.yml) on master after deployment. A GitHub-hosted runner checks HTTPS and opens the public homepage, playground and editor with Chromium and mobile WebKit. It only changes its own demo sessions. The workflow retains screenshots for seven days and has no deployment permissions.
+
 ## Static NAS site
 
 Run `mvn test`, `npm install --prefix e2e`, `node e2e/build-site.cjs` and `node e2e/site-test.cjs`. Publish only `target/site/index.html` to the dedicated Web Station document root `web/leaflet4vaadin`. It contains the illustration, scripts, styles, Java source downloads and third-party notices. The build also writes `target/classes/marketing/index.html` for inclusion in the production JAR.
@@ -58,7 +62,7 @@ Run `mvn test`, `npm install --prefix e2e`, `node e2e/build-site.cjs` and `node 
 
 The public site and the Java views run in one container on the NAS. For a release, download its versioned JAR, `docker-compose.yml` and `SHA256SUMS` from the [same release](https://github.com/Gubancs/leaflet4vaadin-demo/releases/latest). Verify the files and place the JAR beside the project YAML. Keep the prior JAR for rollback. Apply the release YAML in Container Manager. The container checks the JAR digest before starting Java.
 
-Wait for the healthy state, then check [health](https://leaflet4vaadin.gaborkokeny.com/healthz), the [homepage](https://leaflet4vaadin.gaborkokeny.com/) and both Java views. Reapply the prior release YAML to roll back. The [original Compose file](deploy/synology/compose.yaml) matches the unversioned JAR in the 1.0.0 release. Use the generated file for subsequent releases.
+Some Synology kernels ignore the optional Compose PID limit. Check the build log to see which limits the host enforces. Wait for the healthy state, then check [health](https://leaflet4vaadin.gaborkokeny.com/healthz), the [homepage](https://leaflet4vaadin.gaborkokeny.com/) and both Java views. Reapply the prior release YAML to roll back. The [original Compose file](deploy/synology/compose.yaml) matches the unversioned JAR in the 1.0.0 release. Use the generated file for subsequent releases.
 
 ## Alternative deployment over SSH
 
