@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const read = file => fs.readFileSync(file, 'utf8');
 const asset = 'src/main/resources/META-INF/resources/';
-const addon = '../leaflet4vaadin/' + asset + 'frontend/leaflet4vaadin/';
+const addon = 'target/addon/';
 const dist = item => read(require.resolve(item));
 const code = file => read(file).replace(/^import .*$/gm, '');
 const scenes = JSON.parse(read('target/scenes.json'));

@@ -11,12 +11,6 @@ jobs:
         with:
           path: leaflet4vaadin-demo
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: Gubancs/leaflet4vaadin
-          ref: 7ebde86ffd1f75771de85efe6abd4ac6b2e04e72 # Leaflet4Vaadin 1.0.0 candidate
-          path: leaflet4vaadin
-          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,21 +19,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
-      - run: mvn -B -ntp -f leaflet4vaadin/pom.xml clean install -Pdirectory
-      - run: python3 leaflet4vaadin/scripts/check-directory.py
-      - name: Record published binary and source fingerprints
+      - name: Resolve the released component
         run: |
-          cd leaflet4vaadin
-          sha256sum target/*.jar target/*-directory.zip
-          unzip -p target/leaflet4vaadin-1.0.0.jar 'com/vaadin/addon/leaflet4vaadin/*.class' | sha256sum
-      - uses: actions/upload-artifact@v4
-        with:
-          name: directory-candidate
-          path: |
-            leaflet4vaadin/target/*-directory.zip
-            leaflet4vaadin/target/site/jacoco
-            leaflet4vaadin/docs/gallery
-            leaflet4vaadin/docs/DIRECTORY.md
+          set -euo pipefail
+          base=https://maven.vaadin.com/vaadin-addons/com/vaadin/leaflet4vaadin/1.0.0/leaflet4vaadin-1.0.0
+          # Never let a locally installed snapshot hide the state of the public repository.
+          if [ -d "$HOME/.m2/repository/com/vaadin/leaflet4vaadin" ]; then
+            mv "$HOME/.m2/repository/com/vaadin/leaflet4vaadin" "$RUNNER_TEMP/cached-addon"
+          fi
+          if curl -fsSL --retry 2 "$base.pom" -o "$RUNNER_TEMP/addon.pom" &&
+             curl -fsSL --retry 2 "$base.jar" -o "$RUNNER_TEMP/addon.jar"; then
+            unzip -tq "$RUNNER_TEMP/addon.jar"
+            echo 'Building from the public Vaadin repository' >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f "$RUNNER_TEMP/addon.jar"
+            echo '::warning::Vaadin mirror unavailable, using exact v1.0.0 sources'
+            echo 'Built with the pinned v1.0.0 sources' >> "$GITHUB_STEP_SUMMARY"
+            git clone -b v1.0.0 --depth 1 https://github.com/Gubancs/leaflet4vaadin.git leaflet4vaadin
+            test "$(git -C leaflet4vaadin rev-parse HEAD)" = 18f20b096d5559e8656719840bada7a39ec86ac7
+            mvn -B -ntp -f leaflet4vaadin/pom.xml clean install
+          fi
       - run: bash leaflet4vaadin-demo/deploy/build.sh
       - working-directory: leaflet4vaadin-demo
         run: |
@@ -49,6 +48,10 @@ jobs:
           node e2e/fixture.cjs
           bash e2e/check.sh
           docker compose -f deploy/compose.yaml config --quiet
+          docker compose -f deploy/synology/compose.yaml config --quiet
+          if [ -s "$RUNNER_TEMP/addon.jar" ]; then
+            unzip -p target/leaflet4vaadin-demo.jar BOOT-INF/lib/leaflet4vaadin-1.0.0.jar | cmp - "$RUNNER_TEMP/addon.jar"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -61,7 +64,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: verified-demo
-          path: leaflet4vaadin-demo/target/leaflet4vaadin-demo.jar
+          path: |
+            leaflet4vaadin-demo/target/leaflet4vaadin-demo.jar
+            leaflet4vaadin-demo/deploy/synology/compose.yaml
+            leaflet4vaadin-demo/pom.xml
   publish-demo:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && github.repository == 'Gubancs/leaflet4vaadin-demo'
     needs: demo
@@ -78,11 +84,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          cp artifacts/verified-demo/leaflet4vaadin-demo.jar .
-          cp "$(find artifacts/directory-candidate -name '*-directory.zip' -type f -print -quit)" .
-          zip -q -j gallery.zip $(find artifacts/demo-verification -path '*/screenshots/*.png' -type f)
-          sha256sum leaflet4vaadin-demo.jar leaflet4vaadin-1.0.0-directory.zip gallery.zip | tee SHA256SUMS
-          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Leaflet4Vaadin Playground 1.0.0" \
-            --notes "Vaadin Flow 25 playground with six interactive examples, a Leaflet.draw editor and a developer guide. Run the JAR with Java 21 and visit /playground. The accompanying add-on build is a Directory submission candidate." \
-            leaflet4vaadin-demo.jar leaflet4vaadin-1.0.0-directory.zip gallery.zip SHA256SUMS
+          version=$(python3 -c "from xml.etree import ElementTree as E; print(E.parse('artifacts/verified-demo/pom.xml').findtext('{*}version'))")
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          jar="leaflet4vaadin-demo-$version.jar"
+          cp artifacts/verified-demo/target/leaflet4vaadin-demo.jar "$jar"
+          cp artifacts/demo-verification/site/index.html .
+          zip -q -j gallery.zip artifacts/demo-verification/screenshots/*.png
+          digest=$(sha256sum "$jar" | cut -d' ' -f1)
+          sed -E "s/[a-f0-9]{64}  \/app/$digest  \/app/; s/leaflet4vaadin-demo.jar/$jar/" \
+            artifacts/verified-demo/deploy/synology/compose.yaml > docker-compose.yml
+          grep -Fq "$digest  /app/app.jar" docker-compose.yml
+          grep -Fq "./$jar:/app/app.jar:ro" docker-compose.yml
+          docker compose -f docker-compose.yml config --quiet
+          sha256sum "$jar" gallery.zip index.html docker-compose.yml | tee SHA256SUMS
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Leaflet4Vaadin Playground $version" \
+            --notes "[Open the Java demo](https://leaflet4vaadin.gaborkokeny.com/playground) · [Draw and edit GeoJSON](https://leaflet4vaadin.gaborkokeny.com/editor) · [Install the add-on](https://vaadin.com/directory/component/leaflet4vaadin)
+
+          Six examples and a drawing editor running on Vaadin Flow 25. This release builds the website from the resolved add-on, includes the Maven quickstart and bundles a checksum-verified Synology deployment. Run the JAR with Java 21. The gallery contains desktop and mobile captures from the browser tests." \
+            "$jar" gallery.zip index.html docker-compose.yml SHA256SUMS

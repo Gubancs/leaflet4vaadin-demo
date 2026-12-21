@@ -16,6 +16,19 @@ class PlaygroundTest {
     private final Playground view = new Playground();
     private final LeafletMap map = (LeafletMap) view.getElement().getChild(0).getComponent().orElseThrow();
 
+    @Test void websiteUsesAssetsFromTheResolvedAddon() throws IOException {
+        var output = Files.createDirectories(Path.of("target", "addon"));
+        for (String file : List.of("leaflet-map.css", "leaflet-map.js", "map-tools.js")) {
+            String resource = "/META-INF/resources/frontend/leaflet4vaadin/" + file;
+            try (var stream = LeafletMap.class.getResourceAsStream(resource)) {
+                assertNotNull(stream, resource);
+                byte[] content = stream.readAllBytes();
+                assertTrue(content.length > 0, resource);
+                Files.write(output.resolve(file), content);
+            }
+        }
+    }
+
     @Test void galleryUsesProductionComponentState() throws IOException {
         var examples = new LinkedHashMap<String, Object>();
         for (String name : Playground.EXAMPLES) {

@@ -168,7 +168,6 @@
   }
   if (!standalone && location.protocol !== 'file:') {
     $('#editor-link').href = './editor';
-    $('#editor-link').firstChild.textContent = 'Open Leaflet.draw editor ';
   }
   if (standalone || location.protocol === 'file:') {
     $('#playground').href = '#examples';

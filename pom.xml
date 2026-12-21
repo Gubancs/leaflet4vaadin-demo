@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.gaborkokeny</groupId>
     <artifactId>leaflet4vaadin-demo</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>Leaflet4Vaadin Playground</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

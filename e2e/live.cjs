@@ -98,6 +98,8 @@ async function smoke(engine, mobile) {
     await page.getByText('Z 16',{exact:true}).waitFor();
     await button('Zoom out').click();
     await page.getByText('Z 15',{exact:true}).waitFor();
+    // Finish the zoom event's Flow response before WebKit unloads the view.
+    await page.waitForLoadState('networkidle');
     await page.goto(url + '/editor');
     const toolbar = page.locator('.leaflet-draw-toolbar').first();
     await toolbar.waitFor({timeout:15000});

@@ -35,7 +35,7 @@
   <main>
     <section class="hero" aria-labelledby="headline">
       <div class="wrap copy">
-        <a class="overline" href="#release-notes"><span class="pulse"></span> Leaflet4Vaadin <span class="slash">/</span> 1.0 preview · What’s new @@icon:arrow@@</a>
+        <a class="overline" href="#release-notes"><span class="pulse"></span> Leaflet4Vaadin <span class="slash">/</span> 1.0.0 · What’s new @@icon:arrow@@</a>
         <h1 id="headline">Interactive maps<br>for <em>Vaadin.</em></h1>
         <p>Search markers, draw editable boundaries and measure routes. Get the coordinates and GeoJSON directly in your Vaadin Flow view.</p>
         <div class="hero-actions">
@@ -104,10 +104,10 @@
         <h2 id="start-title">Your first <em>map.</em></h2>
         <div class="pair">
           <div class="guide">
-            <p class="lead">Start with a Vaadin Flow application. The preview targets Vaadin 25, Java 21 and Node.js 26.</p>
+            <p class="lead">Start with a Vaadin Flow application. The live demo uses Vaadin 25, Java 21 and Node.js 26. The add-on also supports Vaadin 24.</p>
             <ol>
-              <li><div><h3>Install the preview locally</h3><p>In the <a href="https://github.com/Gubancs/leaflet4vaadin/tree/modernization/1.0">1.0 add-on checkout</a>, run <code>mvn clean install</code>. For published versions, check the <a href="https://vaadin.com/directory/component/leaflet4vaadin">Vaadin Directory</a>.</p></div></li>
-              <li><div><h3>Add the Maven dependency</h3><p>Copy the XML into <code>&lt;dependencies&gt;</code> in your application’s <code>pom.xml</code>. Keep your Vaadin BOM.</p></div></li>
+              <li><div><h3>Use the Vaadin add-ons repository</h3><p>Open your application’s <code>pom.xml</code>. Add the repository shown here if it’s missing. You can also find the package in the <a href="https://vaadin.com/directory/component/leaflet4vaadin">Vaadin Directory</a>.</p></div></li>
+              <li><div><h3>Add the Maven dependency</h3><p>Merge the XML into your existing repository and dependency lists. Keep your Vaadin BOM. For offline development, install the <a href="https://github.com/Gubancs/leaflet4vaadin/tree/v1.0.0">1.0.0 source</a> with <code>mvn clean install</code>.</p></div></li>
               <li><div><h3>Drop in a view</h3><p><a id="starter-file" download="WalkView.java">Download WalkView.java</a>, adjust its package and start your application. Open <code>/route</code> to see the walk.</p></div></li>
             </ol>
           </div>
@@ -115,11 +115,20 @@
             <div class="editor setup-code">
               <div class="editor-bar"><span class="file">@@icon:code@@ pom.xml</span>
                 <button class="copy-btn" data-copy="maven">@@icon:copy@@ <span>Copy XML</span></button></div>
-              <pre tabindex="0" aria-label="Maven dependency"><code id="maven">&lt;dependency&gt;
+              <pre tabindex="0" aria-label="Maven dependency"><code id="maven">&lt;repositories&gt;
+  &lt;repository&gt;
+    &lt;id&gt;vaadin-addons&lt;/id&gt;
+    &lt;url&gt;https://maven.vaadin.com/vaadin-addons&lt;/url&gt;
+  &lt;/repository&gt;
+&lt;/repositories&gt;
+
+&lt;dependencies&gt;
+  &lt;dependency&gt;
     &lt;groupId&gt;com.vaadin&lt;/groupId&gt;
     &lt;artifactId&gt;leaflet4vaadin&lt;/artifactId&gt;
     &lt;version&gt;1.0.0&lt;/version&gt;
-&lt;/dependency&gt;</code></pre>
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
             </div>
             <p class="notice">@@icon:info@@<span><b>Moving from 0.5?</b> Version 1.0 changes the Java API. Review the <a href="#migration">migration notes</a> before upgrading.</span></p>
           </div>
@@ -140,14 +149,14 @@
       <a href="#top" class="text-link">← Overview</a>
       <h1 id="notes-title">Release <em>notes.</em></h1>
       <article class="release">
-        <header><span class="eyebrow">21 December 2026</span><h2>1.0.0</h2><strong>Preview</strong></header>
+        <header><span class="eyebrow">21 December 2026</span><h2>1.0.0</h2><strong>Released</strong></header>
         <div>
           <h3>Draw on the map and use the result in Java</h3>
           <p>Click to trace a line or outline a polygon. Drag a vertex to change the shape. Read the updated length or perimeter in metres and export GeoJSON with <code>event.getDrawing().toGeoJson()</code>.</p>
           <a class="text-link" href="#tools">Try the drawing tools @@icon:arrow@@</a>
           <h3>Use the Leaflet.draw toolbar in Flow</h3>
           <p>Call <code>map.setLeafletDrawEnabled(true)</code> to load the full toolbar on demand. Draw a rectangle, edit a polygon, or clear a selection. The same Java listener handles both editors.</p>
-          <a class="text-link" id="editor-link" href="https://github.com/Gubancs/leaflet4vaadin-demo/blob/modernization/1.0/src/main/java/com/gaborkokeny/maps/EditorView.java">View the Java editor @@icon:out@@</a>
+          <a class="text-link" id="editor-link" href="https://leaflet4vaadin.gaborkokeny.com/editor">Open Leaflet.draw editor @@icon:out@@</a>
           <h3>Find a place and act on it</h3>
           <p>Search visible marker titles without a geocoding service. Register context actions in Java and receive the selected coordinates and layer. Try searching for “Castle”, then right-click to center the map.</p>
           <h3>Put a Flow component inside a popup</h3>
@@ -158,8 +167,8 @@
           <h3>Fixes and compatibility</h3>
           <p>Bounds now include every polygon, moving a marker preserves its altitude and popup commands wait until their layer exists. Default pins no longer depend on image paths. A native custom element replaces Polymer, with build checks for Flow 24 and 25.</p>
           <h3>Upgrading from 0.5</h3>
-          <p>The Java API has breaking changes. Set a base layer explicitly, create immutable coordinates and call <code>map.refresh()</code> after changing attached layers. The preview is available from source.</p>
-          <div class="note-links"><a href="#install">Install locally</a><a href="https://github.com/Gubancs/leaflet4vaadin/blob/modernization/1.0/docs/MIGRATION.md">Migration guide @@icon:out@@</a></div>
+          <p>The Java API has breaking changes. Set a base layer explicitly, create immutable coordinates and call <code>map.refresh()</code> after changing attached layers. See the <a href="https://github.com/Gubancs/leaflet4vaadin/releases/tag/v1.0.0">1.0.0 release</a> for source, binaries and checksums.</p>
+          <div class="note-links"><a href="#install">Install with Maven</a><a href="https://github.com/Gubancs/leaflet4vaadin/blob/v1.0.0/docs/MIGRATION.md">Migration guide @@icon:out@@</a></div>
         </div>
       </article>
       <article class="release">

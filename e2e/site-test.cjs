@@ -1,6 +1,15 @@
 const {w,one,many,next,errors,assert} = require('./dom-environment.cjs')('target/site/index.html');
 (async()=>{
   await next();
+  assert.ok(many('.live-demo').length >= 2);
+  for (const link of many('.live-demo')) {
+    assert.equal(link.href,'https://leaflet4vaadin.gaborkokeny.com/playground');
+  }
+  assert.equal(one('#editor-link').href,'https://leaflet4vaadin.gaborkokeny.com/editor');
+  assert.doesNotMatch(w.document.body.textContent,/1\.0 preview|Install the preview/i);
+  const pom = new w.DOMParser().parseFromString('<project>'+one('#maven').textContent+'</project>', 'application/xml');
+  assert.equal(pom.querySelector('repository url').textContent,'https://maven.vaadin.com/vaadin-addons');
+  assert.equal(pom.querySelector('dependency version').textContent,'1.0.0');
   assert.equal(many('#cover-map .l4v-pin').length,5);
   assert.equal(many('#demo-map .l4v-pin').length,5);
   one('#next-place').click();

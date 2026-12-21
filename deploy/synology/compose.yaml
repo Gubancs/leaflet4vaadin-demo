@@ -1,0 +1,41 @@
+name: leaflet4vaadin
+services:
+  demo:
+    image: eclipse-temurin:21-jre-alpine
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m,mode=1777
+    mem_limit: 768m
+    pids_limit: 192
+    volumes:
+      - ./leaflet4vaadin-demo.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:8917:8080"
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=63 -XX:+ExitOnOutOfMemoryError -Duser.home=/tmp"
+      VAADIN_PRODUCTIONMODE: "true"
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
+      SERVER_SERVLET_SESSION_COOKIE_HTTP_ONLY: "true"
+      SERVER_SERVLET_SESSION_COOKIE_SAME_SITE: lax
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        echo "22d62d14b31d78d987f55e94ca8a0b0d4a782d24d9b7f0188ecf8daf473f5be5  /app/app.jar" | sha256sum -c -
+        exec java -jar /app/app.jar
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/healthz | grep -q '^leaflet4vaadin-ok$'"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

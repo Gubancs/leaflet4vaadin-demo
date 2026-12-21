@@ -6,7 +6,7 @@ process.chdir(path.join(__dirname, '..'));
 const read = file => fs.readFileSync(file, 'utf8');
 const readDist = name => read(require.resolve(name));
 const data = (mime, file) => 'data:' + mime + ';base64,' + fs.readFileSync(file).toString('base64');
-const addon = '../leaflet4vaadin/src/main/resources/META-INF/resources/frontend/leaflet4vaadin/';
+const addon = 'target/addon/';
 const scenes = JSON.parse(read('target/scenes.json'));
 const samples = JSON.parse(read('target/samples.json'));
 assert.deepEqual(Object.keys(scenes), Object.keys(samples));

@@ -4,7 +4,7 @@ Explore Budapest with [Leaflet4Vaadin](https://github.com/Gubancs/leaflet4vaadin
 
 [Sponsor](https://leaflet4vaadin.gaborkokeny.com/#sponsor) · [Release notes](https://leaflet4vaadin.gaborkokeny.com/#release-notes) · [Vaadin Directory](https://vaadin.com/directory/component/leaflet4vaadin) · [Java view](src/main/java/com/gaborkokeny/maps/Playground.java) · [Report a demo issue](https://github.com/Gubancs/leaflet4vaadin-demo/issues)
 
-**1.0.0 candidate** · [Interactive examples](https://leaflet4vaadin.gaborkokeny.com/#examples) · [Quickstart](https://leaflet4vaadin.gaborkokeny.com/#install)
+[**Open the live Vaadin demo**](https://leaflet4vaadin.gaborkokeny.com/playground) · [**Drawing editor**](https://leaflet4vaadin.gaborkokeny.com/editor) · [Download the Java 21 app and gallery](https://github.com/Gubancs/leaflet4vaadin-demo/releases/latest) · [Interactive examples](https://leaflet4vaadin.gaborkokeny.com/#examples) · [Quickstart](https://leaflet4vaadin.gaborkokeny.com/#install)
 
 The [website](site/index.html) and six copyable views use the same add-on component and Java scene data as the playground. The static NAS page runs the examples entirely in the browser. The production JAR serves the homepage at `/` and the server-backed Flow playground at `/playground`.
 
@@ -21,10 +21,9 @@ The default basemap is a local [illustration](src/main/resources/META-INF/resour
 
 ## Run locally
 
-The default build targets Java 21, Maven 3.9+, Node.js 26, Vaadin 25.4.0, Spring Boot 4.2.1 and Leaflet4Vaadin 1.0.0. Until the new add-on is available from the Directory repository, place the matching add-on checkout beside this repository and install it locally.
+The default build targets Java 21, Maven 3.9+, Node.js 26, Vaadin 25.4.0, Spring Boot 4.2.1 and Leaflet4Vaadin 1.0.0. The repository is configured in the POM. Both the website and the playground load the component from the same dependency. If the mirror is unavailable, install the [v1.0.0 sources](https://github.com/Gubancs/leaflet4vaadin/tree/v1.0.0) with `mvn clean install` in the add-on checkout.
 
 ```sh
-mvn -B -ntp -f ../leaflet4vaadin/pom.xml clean install -Pdirectory
 bash deploy/build.sh
 bash deploy/nas.sh --check-jar
 java -jar target/leaflet4vaadin-demo.jar
@@ -49,13 +48,21 @@ bash e2e/check.sh
 - `target/gallery` contains fixture captures. `EXPORT_GALLERY=1 node e2e/dom.cjs` also produces map-only exports in `target/exports` with `rsvg-convert` installed.
 - `e2e/check.sh` verifies the production JAR, starts the server, waits for health, runs Chromium and mobile WebKit, then stops the process. The suite checks server round trips, taps, marker changes, zoom, layers and dialog stacking.
 - `target/screenshots` contains full UI captures from the live server. To test an existing deployment, set `DEMO_URL` and run `node e2e/live.cjs`.
-- The [workflow](.github/workflows/verify.yml) publishes test output and the verified production artifact. The add-on checkout is pinned to commit `b6cdc96`. Publish that commit first and update the pin when testing another build.
+- The [workflow](.github/workflows/verify.yml) publishes test output and the verified production artifact. The run summary identifies the source of the component. A manual run on master also publishes the version in the demo POM, with checksums, screenshots and a matching Container Manager configuration.
 
 ## Static NAS site
 
 Run `mvn test`, `npm install --prefix e2e`, `node e2e/build-site.cjs` and `node e2e/site-test.cjs`. Publish only `target/site/index.html` to the dedicated Web Station document root `web/leaflet4vaadin`. It contains the illustration, scripts, styles, Java source downloads and third-party notices. The build also writes `target/classes/marketing/index.html` for inclusion in the production JAR.
 
-## NAS deployment
+## Synology Container Manager
+
+The public site and the Java views run in one container on the NAS. For a release, download its versioned JAR, `docker-compose.yml` and `SHA256SUMS` from the [same release](https://github.com/Gubancs/leaflet4vaadin-demo/releases/latest). Verify the files and place the JAR beside the project YAML. Keep the prior JAR for rollback. Apply the release YAML in Container Manager. The container checks the JAR digest before starting Java.
+
+Wait for the healthy state, then check [health](https://leaflet4vaadin.gaborkokeny.com/healthz), the [homepage](https://leaflet4vaadin.gaborkokeny.com/) and both Java views. Reapply the prior release YAML to roll back. The [original Compose file](deploy/synology/compose.yaml) matches the unversioned JAR in the 1.0.0 release. Use the generated file for subsequent releases.
+
+## Alternative deployment over SSH
+
+Use this method for a separate, script-managed installation. Keep one deployment owner per project and port.
 
 The [Compose service](deploy/compose.yaml) runs as a non-root user with a read-only filesystem. It exposes the application only on the host's `127.0.0.1:8917`. Use a host reverse proxy or a tunnel with access to host loopback. A proxy in a separate container has its own loopback address.
 
