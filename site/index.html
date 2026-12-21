@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaflet4Vaadin — Interactive maps for Vaadin Flow</title>
+  <meta name="description" content="Build Leaflet maps in Java. Try five Budapest map examples, copy a complete Vaadin Flow view and add it to your project with Maven.">
+  <meta name="theme-color" content="#fafbf7">
+  <link rel="canonical" href="https://leaflet4vaadin.gaborkokeny.com/">
+  <meta property="og:title" content="Leaflet4Vaadin · Interactive maps for Vaadin Flow">
+  <meta property="og:description" content="Explore five interactive maps with the Java code behind each one.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leaflet4vaadin.gaborkokeny.com/">
+  <link rel="icon" href="@@FAVICON@@">
+  <style>@@STYLES@@</style>
+</head>
+<body id="top" data-product="leaflet4vaadin">
+  <a class="skip" href="#examples">Skip to interactive examples</a>
+  <header class="mast">
+    <nav class="wrap" aria-label="Main">
+      <a class="wordmark" href="#top">@@LOGO@@<span>Leaflet<b>4</b>Vaadin</span></a>
+      <div class="links" id="navlinks">
+        <a href="#examples">Examples</a>
+        <a href="#install">Quickstart</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://vaadin.com/directory/component/leaflet4vaadin">Vaadin Directory @@icon:out@@</a>
+      </div>
+      <a class="github" aria-label="GitHub" href="https://github.com/Gubancs/leaflet4vaadin">@@icon:github@@<span>GitHub</span></a>
+      <button class="navtoggle" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navlinks">@@icon:menu@@</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap copy">
+        <div class="overline"><span class="pulse"></span> Leaflet4Vaadin <span class="slash">/</span> 1.0 preview</div>
+        <h1 id="headline">Interactive maps<br>for <em>Vaadin.</em></h1>
+        <p>Build a map in Java. Drop pins, draw routes and turn location data into interactive layers with Leaflet and Vaadin Flow.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#examples">Try the demos @@icon:arrow@@</a>
+          <a class="quiet" href="#install">@@icon:code@@ Get started</a>
+        </div>
+        <div class="byline">@@icon:license@@ Apache 2.0 <span></span> Open source <span></span> Java API</div>
+      </div>
+      <div class="atlas">
+        <leaflet-map id="cover-map" aria-label="Interactive Budapest walking route"></leaflet-map>
+        <div class="location">@@icon:pin@@ Budapest, Hungary</div>
+        <div class="live-card">
+          <span class="map-pin">@@icon:pin@@</span>
+          <div><small>SELECTED MARKER</small><strong id="landmark" aria-live="polite">Parliament</strong><code id="coords">47.5072° N · 19.0457° E</code></div>
+          <button type="button" id="next-place" aria-label="Select next landmark" title="Next landmark">@@icon:arrow@@</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap explorer" id="examples" aria-labelledby="example-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 &nbsp; / &nbsp; Interactive examples</span>
+          <h2 id="example-title">Try the map. <em>Take the code.</em></h2>
+        </div>
+        <a class="text-link" id="playground" href="./playground">Open playground @@icon:out@@</a>
+      </div>
+      <div class="switcher" role="group" aria-label="Choose a map example">
+        <button data-demo="route" aria-pressed="true">@@icon:route@@<span>Route</span></button>
+        <button data-demo="markers" aria-pressed="false">@@icon:pin@@<span>Markers</span></button>
+        <button data-demo="geojson" aria-pressed="false">@@icon:area@@<span>GeoJSON</span></button>
+        <button data-demo="clusters" aria-pressed="false">@@icon:points@@<span>Clusters</span></button>
+        <button data-demo="heat" aria-pressed="false">@@icon:heat@@<span>Heatmap</span></button>
+      </div>
+      <div class="workbench" id="workbench">
+        <div class="map-half">
+          <leaflet-map id="demo-map" aria-label="Interactive example map"></leaflet-map>
+          <div class="map-buttons">
+            <button type="button" id="reset" title="Reset example" aria-label="Reset example">@@icon:reset@@</button>
+            <button type="button" id="expand" title="Expand map" aria-label="Expand map" aria-pressed="false">@@icon:expand@@</button>
+          </div>
+          <div class="map-instruction"><span class="hint-icon">@@icon:hand@@</span><div><h3 id="caption">Danube walk</h3><span id="hint">Select a pin to reveal a landmark.</span></div></div>
+        </div>
+        <section class="editor" aria-label="Java code example">
+          <div class="editor-bar"><span class="file">@@icon:code@@ <strong id="filename">WalkView.java</strong></span>
+            <button type="button" class="copy-btn" data-copy="sample">@@icon:copy@@ <span>Copy</span></button>
+          </div>
+          <div class="view-mode" role="group" aria-label="Java sample length"><button data-mode="snippet" aria-pressed="true">Snippet</button><button data-mode="source" aria-pressed="false">Full view</button></div>
+          <pre tabindex="0" aria-label="Java source"><code id="sample"></code></pre>
+          <div class="editor-foot"><span id="context"></span><a id="download" download="WalkView.java">@@icon:download@@ Download .java</a></div>
+        </section>
+      </div>
+      <div class="example-notes"><div><span class="pulse"></span><span id="status" role="status">Illustrated map · Budapest</span></div>
+        <span>Live client preview · Java examples use OpenStreetMap</span></div>
+      <noscript>Enable JavaScript to interact with the examples. The Maven instructions below are available without it.</noscript>
+    </section>
+    <section class="start" id="install" aria-labelledby="start-title">
+      <div class="wrap">
+        <span class="eyebrow">02 &nbsp; / &nbsp; Quickstart</span>
+        <h2 id="start-title">Your first <em>map.</em></h2>
+        <div class="pair">
+          <div class="guide">
+            <p class="lead">Start with a Vaadin Flow application. The preview targets Vaadin 25, Java 21 and Node.js 26.</p>
+            <ol>
+              <li><div><h3>Install the preview locally</h3><p>In the 1.0 add-on checkout, run <code>mvn clean install</code>. For published versions, check the <a href="https://vaadin.com/directory/component/leaflet4vaadin">Vaadin Directory</a>.</p></div></li>
+              <li><div><h3>Add the Maven dependency</h3><p>Copy the XML into <code>&lt;dependencies&gt;</code> in your application’s <code>pom.xml</code>. Keep your Vaadin BOM.</p></div></li>
+              <li><div><h3>Drop in a view</h3><p><a id="starter-file" download="WalkView.java">Download WalkView.java</a>, adjust its package and start your application. Open <code>/route</code> to see the walk.</p></div></li>
+            </ol>
+          </div>
+          <div class="setup">
+            <div class="editor setup-code">
+              <div class="editor-bar"><span class="file">@@icon:code@@ pom.xml</span>
+                <button class="copy-btn" data-copy="maven">@@icon:copy@@ <span>Copy XML</span></button></div>
+              <pre tabindex="0" aria-label="Maven dependency"><code id="maven">&lt;dependency&gt;
+    &lt;groupId&gt;com.vaadin&lt;/groupId&gt;
+    &lt;artifactId&gt;leaflet4vaadin&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            </div>
+            <p class="notice">@@icon:info@@<span><b>Moving from 0.5?</b> Version 1.0 changes the Java API. Review the <a href="#migration">migration notes</a> before upgrading.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="wrap faq" aria-labelledby="faq-title">
+      <div><span class="eyebrow">03 &nbsp; / &nbsp; FAQ</span><h2 id="faq-title">Good to <em>know.</em></h2></div>
+      <div class="answers">
+        <details><summary>Do I need an API key?</summary><p>The illustrated demo loads locally. The Java examples use public OpenStreetMap tiles without a key. Choose a tile provider suitable for your traffic and follow its <a href="https://operations.osmfoundation.org/policies/tiles/">usage and attribution requirements</a>.</p></details>
+        <details><summary>How do I show a Vaadin component in a popup?</summary><p>After adding your marker, call <code>map.bindPopup(pin, new Span("Budapest"))</code> with an unattached Flow component. Call <code>map.openPopup(pin)</code> to open it from Java.</p></details>
+        <details><summary>Which coordinate order should I use?</summary><p><code>new LatLng(47.501, 19.041)</code> takes latitude first. GeoJSON stores the same point as <code>[19.041, 47.501]</code>, with longitude first.</p></details>
+        <details id="migration"><summary>What changes when I upgrade from 0.5?</summary><p>Version 1.0 replaces the Polymer connector. Configure the base layer explicitly, replace mutable coordinates with new <code>LatLng</code> values and call <code>map.refresh()</code> once after editing attached layers. Use <code>map.on(...)</code> for typed events and <code>map.bindPopup(...)</code> for Flow components.</p></details>
+        <details><summary>Can I use my own map data?</summary><p>Use an XYZ tile service, WMS overlay or a local image for the background. Overlay your own GeoJSON shapes, marker groups or KMZ placemarks. The sample locations and boundaries on this page are illustrative.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div><a class="wordmark" href="#top">@@LOGO@@<span>Leaflet<b>4</b>Vaadin</span></a><p>Created by <a href="https://gaborkokeny.com/">Gábor Kökény</a></p></div>
+    <nav aria-label="Project links"><a href="https://github.com/Gubancs/leaflet4vaadin">GitHub</a><a href="https://github.com/Gubancs/leaflet4vaadin-demo">Demo source</a><a href="https://vaadin.com/directory/component/leaflet4vaadin">Vaadin Directory</a><a href="https://github.com/Gubancs/leaflet4vaadin/issues">Issues</a></nav>
+    <a class="up" aria-label="Back to top" href="#top">@@icon:arrow@@</a>
+  </div></footer>
+  <script type="application/json" id="data">@@DATA@@</script>
+  @@SCRIPTS@@
+</body>
+</html>

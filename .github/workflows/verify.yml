@@ -27,10 +27,17 @@ jobs:
           node-version: '26'
       - run: mvn -B -ntp -f leaflet4vaadin/pom.xml clean install -Pdirectory
       - run: python3 leaflet4vaadin/scripts/check-directory.py
-      - run: mvn -B -ntp -f leaflet4vaadin-demo/pom.xml clean verify -Pproduction
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directory-candidate
+          path: |
+            leaflet4vaadin/target/*-directory.zip
+            leaflet4vaadin/target/site/jacoco
+            leaflet4vaadin/docs/gallery
+            leaflet4vaadin/docs/DIRECTORY.md
+      - run: bash leaflet4vaadin-demo/deploy/build.sh
       - working-directory: leaflet4vaadin-demo
         run: |
-          npm install --prefix e2e --no-audit --no-fund
           e2e/node_modules/.bin/playwright install --with-deps chromium webkit
           FIXTURE_ONLY=1 node e2e/fixture.cjs
           node e2e/dom.cjs
@@ -42,6 +49,7 @@ jobs:
         with:
           name: demo-verification
           path: |
+            leaflet4vaadin-demo/target/site
             leaflet4vaadin-demo/target/screenshots
             leaflet4vaadin-demo/target/server.log
             leaflet4vaadin-demo/target/surefire-reports

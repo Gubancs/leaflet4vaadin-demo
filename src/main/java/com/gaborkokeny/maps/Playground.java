@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-@Route("")
+@Route("playground")
 @PageTitle("Leaflet4Vaadin · Map playground")
 @Tag("map-playground")
 @JsModule("./playground.js")

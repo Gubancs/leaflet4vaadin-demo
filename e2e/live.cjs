@@ -24,6 +24,16 @@ async function smoke(engine, mobile) {
       await page.screenshot({path:output + '/' + name + '.png',animations:'disabled'});
     };
     await page.goto(url);
+    await page.locator('#demo-map .l4v-pin').nth(4).waitFor();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    await page.screenshot({path:output + (mobile ? '/landing-mobile.png' : '/landing.png'),animations:'disabled'});
+    await button('Markers').click();
+    await button('Full view').click();
+    assert.match(await page.locator('#sample').innerText(),/class PinsView/);
+    await button('Heatmap').click();
+    await page.locator('#demo-map canvas').waitFor();
+    await page.getByRole('link',{name:'Open playground'}).click();
+    await page.waitForURL('**/playground');
     await pins.nth(4).waitFor();
     assert.equal(await pins.count(),5);
     assert.equal(await page.locator('leaflet-map').count(),1);

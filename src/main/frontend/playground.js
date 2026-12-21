@@ -86,11 +86,11 @@ class MapPlayground extends HTMLElement {
     shell.className = 'playground-ui';
     shell.innerHTML = `
       <header>
-        <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true">
+        <a class="brand" href="./" router-ignore><svg viewBox="0 0 40 40" aria-hidden="true">
           <path fill="#09524b" d="M1 27 20 17l19 10-19 10Z"/>
           <path fill="#1c9485" stroke="white" stroke-width="1.5" d="M1 21 20 11l19 10-19 10Z"/>
           <path fill="#63d2b0" stroke="white" stroke-width="1.5" d="M1 14 20 4l19 10-19 10Z"/>
-          <path d="M12 16q9-2 15-6-4 7-15 6" fill="#075d50"/></svg>Leaflet<b>4</b>Vaadin</div>
+          <path d="M12 16q9-2 15-6-4 7-15 6" fill="#075d50"/></svg>Leaflet<b>4</b>Vaadin</a>
         <div class="version">v1.0.0</div>
         <nav><a href="https://vaadin.com/directory/component/leaflet4vaadin" target="_blank" rel="noopener">Vaadin Directory ${icon('external')}</a>
           <a href="${project}" target="_blank" rel="noopener">GitHub ${icon('external')}</a>

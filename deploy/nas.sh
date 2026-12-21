@@ -12,7 +12,7 @@ case "${1:-}" in
 esac
 if [[ ${1:-} == --check-public ]]; then
     test "$(curl --max-time 12 -fsS "$url/healthz")" = leaflet4vaadin-ok
-    curl -fsS --max-time 15 "$url/" | grep -qi 'vaadin'
+    curl -fsS --max-time 15 "$url/" | grep 'data-product="leaflet4vaadin"' >/dev/null
     echo "Verified $url"
     exit
 fi
@@ -20,8 +20,9 @@ fi
 # A development JAR must never be copied to the NAS.
 unzip -Z1 "$jar" > target/archive-files.txt
 grep -Eq 'META-INF/VAADIN/(webapp/)?VAADIN/build/.*\.js$|META-INF/VAADIN/build/.*\.js$' target/archive-files.txt || {
-    echo 'Missing Vaadin production bundle. Build with mvn clean verify -Pproduction.' >&2; exit 1;
+    echo 'Missing Vaadin production bundle. Build with bash deploy/build.sh.' >&2; exit 1;
 }
+grep -Fxq 'BOOT-INF/classes/marketing/index.html' target/archive-files.txt
 grep -Fxq 'BOOT-INF/lib/leaflet4vaadin-1.0.0.jar' target/archive-files.txt
 if [[ ${1:-} == --check-jar ]]; then exit 0; fi
 docker compose -f deploy/compose.yaml config --quiet
@@ -50,7 +51,7 @@ start() {
 }
 docker compose -p leaflet4vaadin -f "$next/compose.yaml" config --quiet
 if start "$next" && [ "$(curl -fsS --max-time 8 http://127.0.0.1:8917/healthz)" = leaflet4vaadin-ok ] &&
-   curl -fsS --max-time 12 http://127.0.0.1:8917/ | grep -qi vaadin; then
+   curl -fsS --max-time 12 http://127.0.0.1:8917/ | grep 'data-product="leaflet4vaadin"' >/dev/null; then
     ln -sfn "$next" current
     echo "Healthy origin: $2"
 else
