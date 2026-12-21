@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="5592" height="5382" viewBox="-2796 -2691 5592 5382">
+<title>Budapest · Illustrated city plan</title>
+<desc>Original stylised backdrop for the Leaflet4Vaadin demo. Streets and blocks are schematic. Not for navigation.</desc>
+<defs>
+ <pattern id="blocks" width="106" height="126" patternUnits="userSpaceOnUse">
+  <rect width="106" height="126" fill="#fffdf8"/>
+  <g fill="#e9e6de">
+   <rect x="3" y="3" width="62" height="47" rx="3"/><rect x="71" y="3" width="32" height="47" rx="2"/>
+   <rect x="3" y="56" width="39" height="67" rx="3"/><path d="M48 56H103V123H48Z"/>
+  </g>
+  <g fill="none" stroke="#dedbd1" stroke-width="4">
+   <path d="M11 45V10H58V43H26V25H44M97 45V9H78V45M10 100V63H35V115H11V105M55 62H96V117H54V84H77V97H68"/>
+  </g>
+  <path fill="#d2e3cc" d="M15 74H30V96H15Z M20 15H54V20H20Z"/>
+ </pattern>
+ <pattern id="pest" xlink:href="#blocks" patternTransform="rotate(13)"/>
+ <pattern id="buda" xlink:href="#blocks" patternTransform="rotate(-27) scale(1.1 .78)"/>
+ <pattern id="inner" xlink:href="#blocks" patternTransform="rotate(-8) scale(.8)"/>
+ <pattern id="east" xlink:href="#blocks" patternTransform="rotate(54) scale(.82 .9)"/>
+ <pattern id="park" width="24" height="24" patternUnits="userSpaceOnUse">
+  <rect width="24" height="24" fill="#c6dfbd"/><path fill="#b9d8b2" d="M4 3l3 5H1ZM17 14l3 5H14Z"/>
+ </pattern>
+ <path id="river" d="M-570 -2691C-350 -1800 120 -1170 -5 -700S11 -175 45 64 173 322 203 540 283 1050 650 1740 900 2691 900 2691"/>
+ <path id="boulevard" d="M-1050 350Q-619 308 -460 180T-252 -88L-118 -490Q138 -554 360 -363T720 -21L1340 235M-920 -395L-578 -304 -439 -248 -208 -320 -100 -560M-678 -680L-536 -378 -459 -127 -458 23 -395 218 -340 598M-590 611L-201 370 -67 336 87 365 235 337 361 322 487 76 682 -93 956 -155 M-599 341Q-577 199 -403 113L-242 31 -154 -51 -103 -193 -97 -330M-399 112L-316 244 -200 365 -91 558M-317 245L-118 178 0 124 122 82 336 46 544 -123M-565 -224L-388 -103 -242 31M360 -361L285 -180 338 47 359 323M338 47L604 -250 965 -478 M489 76L345 -46 188 -75 112 -76 M352 21L585 167 781 265 M-88 -257L-236 -153 -319 -43 -310 28M-390 -100L-405 -356M-214 -306L-115 -96 -42 -2M-462 27L-279 101 -114 172 M146 -491L241 -294 281 -97 M665 -510L458 -287 335 -215 121 -243"/>
+ <path id="artery" d="M-1113 -154Q-807 -10 -633 -109T-401 -217L-273 -269 -102 -463M-657 540L-586 283 -480 87 -296 5 -155 -68 -87 -335 M-633 -108L-484 -32 -416 59 -319 197 -202 305 -81 273 132 287 259 251 464 220 690 353 M113 90L203 82 332 68 460 -67 599 -183 830 -282M137 -211L159 -19 187 154 244 305 378 448 471 556 M108 -400L234 -377 418 -324 595 -145 738 -57 M273 -247L458 -188 628 -85 907 72 M378 448L497 259 520 161 652 43 745 -89"/>
+</defs>
+<rect x="-2796" y="-2691" width="5592" height="5382" fill="url(#pest)"/>
+<path fill="url(#buda)" d="M-2796 -2691H-10L60 100 380 1550 1500 2691H-2796Z"/>
+<path fill="url(#inner)" d="M-18 -591L351 -382 279 -178 354 58 365 320 198 422 19 90Z"/>
+<path fill="url(#east)" d="M350 46L1150 -790 1590 -55 827 622 502 246Z"/>
+<g fill="url(#park)" stroke="#eff4db" stroke-width="5">
+ <path d="M-2500 425Q-950 230 -679 300T-518 159L-418 108 -365 221 -472 351 -641 389 -721 575 -1130 677Z"/>
+ <path d="M-890 -507L-669 -280 -631 -178 -610 -114 -517 -166 -495 -244 -503 -439 -646 -640Z"/>
+ <path d="M-600 -32L-541 -69 -507 -25 -493 45 -533 44Z"/>
+ <path d="M-266 -181L-196 -159 -133 -76 -73 23 -18 88 16 226 -55 261 -120 211 -150 123 -197 75 -201 -39Z"/>
+ <path d="M-155 260L-77 232 -31 254 62 224 147 332 138 444 9 573 -178 489 -216 391 -239 303Z"/>
+ <path d="M177 -161L230 -168 245 -92 199 -87 169 -125Z"/>
+ <path d="M260 31L315 -5 360 44 311 81 265 78Z"/>
+ <path d="M532 -253L620 -344 725 -283 578 -185Z"/>
+ <path d="M730 210L875 123 998 211 782 296Z"/>
+ <path d="M-430 -192L-383 -215 -353 -180 -408 -141Z"/>
+ <path d="M-335 -44L-276 -77 -265 -38 -305 -11Z"/>
+ <path d="M72 -300L105 -298 135 -245 98 -225Z"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <use xlink:href="#boulevard" stroke="#dad8ca" stroke-width="15"/>
+ <use xlink:href="#boulevard" stroke="#fffefa" stroke-width="12"/>
+ <use xlink:href="#artery" stroke="#fffdf8" stroke-width="8"/>
+ <path d="M-212 -127L-169 -48 -87 49 -46 136 -6 166M-45 140L-83 188 -144 134 -168 3 -226 -72M-204 -69L-104 -5 -63 46M-332 244L-118 179" stroke="#fffef7" stroke-width="6"/>
+ <path d="M-145 279Q-38 385 70 284M-80 261L-28 384 113 447M-183 357L-96 342 -75 418 56 368 136 334" stroke="#eaf3df" stroke-width="4"/>
+ <use xlink:href="#river" stroke="#fffef5" stroke-width="135"/>
+ <use xlink:href="#river" stroke="#e9dec6" stroke-width="121"/>
+ <use xlink:href="#river" stroke="#fff9ef" stroke-width="115"/>
+ <use xlink:href="#river" stroke="#84bfd2" stroke-width="94"/>
+ <use xlink:href="#river" stroke="#94d2e2" stroke-width="91"/>
+ <use xlink:href="#river" stroke="#bce6ed" stroke-dasharray="7 9" stroke-width="2"/>
+</g>
+<g fill="#dac4ac" stroke="#bfa88f" stroke-width="1.5">
+ <path d="M87 -257L108 -260 114 -236 123 -236 127 -212 118 -209 125 -175 101 -171 96 -205 90 -205 86 -231 93 -231Z"/>
+ <path d="M-78 133L-54 125 -42 147 -27 139 -10 170 -25 179 -17 194 -41 207 -54 180 -68 187 -78 169 -63 161Z"/>
+ <path d="M-185 -78L-170 -88 -126 -18 -146 -8Z"/>
+ <path d="M266 -34H300V-18H266Z"/>
+ <path d="M390 -115L416 -133 438 -106 413 -87Z"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <path d="M-37 108L156 78M46 361L278 307M-129 -463L167 -479M153 601L382 576" stroke="#99aeb0" stroke-width="17"/>
+ <path d="M-37 108L156 78M46 361L278 307M-129 -463L167 -479M153 601L382 576" stroke="#fffef8" stroke-width="13"/>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#687572" stroke="#fffef9" stroke-width="3" paint-order="stroke" font-size="12">
+ <g font-size="24" font-weight="600" letter-spacing="7" fill="#75847f" opacity=".8">
+  <text x="-351" y="28">BUDA</text><text x="390" y="133">PEST</text>
+ </g>
+ <g fill="#7d8981" font-size="11" letter-spacing="2.1" font-weight="600">
+  <text x="-136" y="81" transform="rotate(58 -136 81)">VÁRNEGYED</text>
+  <text x="-217" y="-236">VÍZIVÁROS</text><text x="-397" y="186">KRISZTINAVÁROS</text>
+  <text x="238" y="-270">LIPÓTVÁROS</text><text x="484" y="-210">TERÉZVÁROS</text>
+  <text x="326" y="264">BELVÁROS</text><text x="576" y="11">ERZSÉBETVÁROS</text>
+ </g>
+ <g font-size="11" fill="#839294">
+  <text transform="translate(-159,-109) rotate(-35)">Fő utca</text>
+  <text transform="translate(-345,-135) rotate(44)">Vérmező út</text>
+  <text transform="translate(417,-36) rotate(-45)">Andrássy út</text>
+  <text transform="translate(471,262) rotate(-6)">Rákóczi út</text>
+  <text transform="translate(166,152) rotate(77)">Váci utca</text>
+  <text transform="translate(-358,267) rotate(-40)">Mészáros utca</text>
+  <text transform="translate(219,336) rotate(-12)">Erzsébet híd</text>
+  <text transform="translate(-62,-96) rotate(80)">Bem rakpart</text>
+  <text transform="translate(-493,-222) rotate(66)">Szilágyi Erzsébet fasor</text>
+  <text transform="translate(428,-290) rotate(39)">Teréz körút</text>
+ </g>
+ <g font-size="12" font-weight="500" fill="#53765a">
+  <text x="204" y="-137">Szabadság tér</text><text x="-28" y="401">Gellért Hill</text>
+  <text x="286" y="28">Erzsébet tér</text><text x="-471" y="277">Vérmező</text>
+ </g>
+ <text x="274" y="-44">St. Stephen’s Basilica</text><text x="414" y="-148">Opera</text>
+ <text x="-308" y="-28">Matthias Church</text><text x="-157" y="-270">Batthyány tér</text>
+ <text x="-136" y="313">Tabán</text><text x="371" y="191">Great Synagogue</text>
+ <text x="558" y="189">Blaha Lujza tér</text>
+ <g fill="#317f9d" stroke="none" font-size="14" letter-spacing="4" font-style="italic">
+  <text transform="translate(25,-39) rotate(79)">DANUBE</text>
+  <text transform="translate(106,260) rotate(61)">DUNA</text>
+ </g>
+</g>
+</svg>

@@ -1,0 +1,114 @@
+body { margin: 0; }
+map-playground {
+  --bg: #fff; --fg: #172e34; --muted: #627377; --stroke: #e2e9e9; --soft: #f3f7f6;
+  --primary: #086c5b; --tint: #e0f6ee; --panel: 334px; --bar: 74px;
+  position: relative; display: grid; width: 100%; height: 100dvh; overflow: hidden;
+  grid-template: var(--bar) minmax(0,1fr) / var(--panel) minmax(0,1fr);
+  background: var(--bg); color: var(--fg); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+map-playground[night] {
+  --bg: #14232b; --fg: #f3f9f8; --muted: #a7bdc2; --stroke: #30444d; --soft: #1d313a;
+  --primary: #68e3c2; --tint: #1c403e; --l4v-surface: var(--bg); --l4v-ink: var(--fg);
+}
+map-playground[night] .leaflet-image-layer { filter: invert(.9) hue-rotate(174deg) saturate(.95) brightness(1.34); }
+map-playground > leaflet-map { grid-area: 2 / 2; min-height: 0; height: 100%; }
+map-playground .playground-ui {
+  display: contents;
+  & * { box-sizing: border-box; }
+  & svg { width: 20px; height: 20px; flex-shrink: 0; }
+  & button, & a {
+    font: inherit; font-weight: 570; cursor: pointer; color: inherit; border: 0; background: none;
+    display: inline-flex; gap: 9px; align-items: center; justify-content: center; text-decoration: none;
+    border-radius: 10px; transition: background .16s, color .16s;
+  }
+  & button:hover { background-color: var(--soft); }
+  & a:hover { color: var(--primary); }
+  & :focus-visible { outline: 3px solid #148cfa; outline-offset: 3px; }
+  & header {
+    grid-area: 1 / 1 / 2 / 3; display: flex; padding: 0 30px; gap: 13px;
+    align-items: center; border-bottom: 1px solid var(--stroke); z-index: 1;
+  }
+  & .brand { display: flex; align-items: center; font-weight: 750; font-size: 22px; letter-spacing: -.95px; }
+  & .brand b { color: var(--primary); }
+  & .brand svg { width: 39px; height: 39px; margin-right: 10px; }
+  & .version { border: 1px solid var(--stroke); border-radius: 6px; padding: 3px 7px; color: var(--muted); font: 12px monospace; }
+  & nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 14px; }
+  & a svg { width: 15px; height: 15px; }
+  & nav button { border: 1px solid var(--stroke); height: 38px; width: 38px; }
+  & aside {
+    grid-area: 2 / 1; background: var(--bg); padding: 35px 26px 22px;
+    border-right: 1px solid var(--stroke); display: flex; flex-direction: column; overflow: auto;
+  }
+  & .kicker { font: bold 11px/1.4 monospace; color: var(--primary); letter-spacing: 1.65px; text-transform: uppercase; }
+  & h1, & h2, & p { margin: 0; color: inherit; font: inherit; }
+  & h1 { font-size: 39px; font-weight: 730; letter-spacing: -1.7px; margin: 6px 0; line-height: 1.15; }
+  & .country, & footer { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+  & .country svg { width: 15px; height: 15px; }
+  & .examples { display: grid; gap: 5px; margin: 32px 0; }
+  & .examples button { height: 48px; padding: 0 15px; justify-content: start; gap: 15px; }
+  & button[aria-pressed=true] { background-color: var(--tint); color: var(--primary); }
+  & .examples button[aria-pressed=true]::after {
+    content: ''; margin-left: auto; background-color: currentColor; width: 7px; height: 7px; border-radius: 50%;
+  }
+  & .info { border-top: 1px solid var(--stroke); padding-top: 24px; }
+  & h2 { font-size: 19px; font-weight: 700; letter-spacing: -.4px; }
+  & p { margin: 8px 0 20px; line-height: 1.6; font-size: 14px; color: var(--muted); }
+  & .source, & .dialog-foot button { border-radius: 10px; background: var(--fg); color: var(--bg); height: 44px; padding: 0 18px; font-size: 14px; }
+  & .source { width: 100%; }
+  & .source:hover, & .dialog-foot button:hover { background: var(--primary); }
+  & footer { font-size: 12px; margin-top: auto; padding-top: 25px; }
+  & footer small { font-size: inherit; }
+  & footer span { height: 7px; width: 7px; background: #15ac84; border-radius: 50%; }
+  & .tools, & .basemap, & .reading {
+    z-index: 1; position: absolute; background: var(--bg); border-radius: 13px;
+    box-shadow: 0 2px 6px #14283616, 0 6px 24px #14283616; display: flex; align-items: center;
+  }
+  & .basemap { left: calc(var(--panel) + 22px); top: calc(var(--bar) + 22px); padding: 5px; font-size: 13px; }
+  & .basemap button { height: 35px; padding: 0 12px; }
+  & .basemap svg { width: 17px; }
+  & .tools { right: 22px; top: calc(var(--bar) + 22px); flex-direction: column; padding: 4px; }
+  & .tools button { width: 40px; height: 40px; }
+  & .tools button:last-child { border-top: 1px solid var(--stroke); border-radius: 0 0 9px 9px; }
+  & .reading { left: calc(var(--panel) + 22px); bottom: 23px; padding: 11px 14px; gap: 12px; border-radius: 9px; font: 12px monospace; }
+  & .reading span { border-left: 1px solid var(--stroke); padding-left: 12px; white-space: pre; }
+  & dialog { padding: 22px; color: var(--fg); background-color: var(--bg); border: none; border-radius: 20px; width: min(94vw,540px); }
+  & dialog::backdrop { background: #07181f77; backdrop-filter: blur(4px); }
+  & .dialog-head, & .dialog-foot { display: flex; align-items: center; justify-content: space-between; }
+  & .dialog-head button { height: 36px; width: 36px; }
+  & pre { text-align: left; background-color: #13262d; color: #b7f5df; border-radius: 12px; padding: 20px; overflow: auto; font: 13px/1.65 ui-monospace, monospace; }
+}
+map-playground .leaflet-control-attribution { font: 11px/1.6 sans-serif; }
+map-playground .leaflet-tooltip.landmark {
+  color: var(--fg); border: 0; background: var(--bg); border-radius: 7px; box-shadow: 0 1px 5px #1f303e26;
+  font: 620 12px/1.3 -apple-system,sans-serif; padding: 5px 9px; white-space: nowrap;
+}
+map-playground .leaflet-tooltip.landmark::before { border-top-color: var(--bg); }
+@media (max-width: 860px) {
+  map-playground { --panel: 0px; --bar: 60px; --drawer: 144px; grid-template-rows: var(--bar) minmax(0,1fr) var(--drawer); }
+  map-playground .playground-ui {
+    & header { padding: 0 15px; }
+    & .brand { font-size: 19px; }
+    & .brand svg { width: 31px; margin-right: 6px; }
+    & nav { gap: 10px; font-size: 13px; }
+    & nav a:first-child, & .version, & aside > :is(h1,.kicker,.country,footer) { display:none; }
+    & aside { grid-area: 3 / 1 / 4 / 3; padding: 9px 8px; overflow: hidden; border: none; z-index: 2; }
+    & .examples { display: flex; justify-content: space-between; margin: 0; gap: 2px; }
+    & .examples button { flex: 1; margin: 0; padding: 7px 0; height: 59px; flex-direction: column; justify-content: center; gap: 5px; font-size: 11px; }
+    & .examples [data-example=route] span { font-size: 0; }
+    & .examples [data-example=route] span::after { content: 'Route'; font-size: 11px; }
+    & .examples button[aria-pressed=true]::after, & .info p { display: none; }
+    & .info { display: flex; border: 0; padding: 10px 6px; align-items:center; justify-content: space-between; }
+    & .info h2 { font-size: 16px; }
+    & .source { width: auto; font-size: 12px; padding: 0 11px; height: 40px; }
+    & .tools { right: 10px; top: calc(var(--bar) + 10px); }
+    & .basemap { left: 10px; top: calc(var(--bar) + 10px); font-size: 11px; }
+    & .basemap button { padding: 0 8px; gap: 4px; }
+    & .reading { left: 10px; bottom: calc(var(--drawer) + 15px); font-size: 10px; padding: 8px 10px; }
+  }
+}
+@media (max-height: 530px) and (max-width: 860px) {
+  map-playground { --drawer: 75px; --bar: 48px; }
+  map-playground .playground-ui .info { display: none; }
+}
+
+map-playground .playground-ui button[hidden] {display: none;}

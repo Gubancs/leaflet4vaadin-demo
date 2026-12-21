@@ -1,17 +1,12 @@
-package com.vaadin.leaflet4vaadin.demo;
+package com.gaborkokeny.maps;
 
+import com.vaadin.flow.component.page.AppShellConfigurator;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
-/**
- * The entry point of the Spring Boot application.
- */
 @SpringBootApplication
-public class Application extends SpringBootServletInitializer {
-
+public class Application implements AppShellConfigurator {
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
     }
-
 }

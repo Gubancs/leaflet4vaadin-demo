@@ -1,56 +1,60 @@
-# Project Base for Vaadin and Spring Boot
+# Leaflet4Vaadin Playground
 
-This project can be used as a starting point to create your own Vaadin application with Spring Boot.
-It contains all the necessary configuration and some placeholder files to get you started.
+Explore Budapest with [Leaflet4Vaadin](https://github.com/Gubancs/leaflet4vaadin). Every example runs against the same Flow component. Open **View Java code** to copy a short example, then try it in your own view.
 
-The best way to create your own project based on this starter is [start.vaadin.com](https://start.vaadin.com/) - you can get only the necessary parts and choose the package naming you want to use.
+[Vaadin Directory](https://vaadin.com/directory/component/leaflet4vaadin) · [Java view](src/main/java/com/gaborkokeny/maps/Playground.java) · [Report a demo issue](https://github.com/Gubancs/leaflet4vaadin-demo/issues)
 
-## Running the Application
+**1.0.0 candidate** · Deployment target [leaflet4vaadin.gaborkokeny.com](https://leaflet4vaadin.gaborkokeny.com/). The target is pending public verification.
 
-Import the project to the IDE of your choosing as a Maven project.
+| Example | Try this |
+| --- | --- |
+| Walking route | Open the five numbered stops along an illustrative route by the Danube. |
+| Markers | Drag a pin or tap the map to add one. Reset restores the landmarks. |
+| GeoJSON | Compare a sample Castle Hill polygon with three 220 m circles. |
+| Clustering | Zoom in on a cluster to reveal its individual markers. |
+| Heatmap | Switch to night mode and inspect the same 300 simulated observations. |
 
-Run the application using `mvn spring-boot:run` or by running the `Application` class directly from your IDE.
+The default basemap is a local [illustration](src/main/resources/META-INF/resources/maps/budapest.svg). Export the current illustrated map as a PNG. Switching to OpenStreetMap requests external tiles and disables export. The sample walk and boundaries are illustrative and unsuitable for navigation.
 
-Open http://localhost:8080/ in your browser.
+## Run locally
 
-If you want to run the application locally in the production mode, run `mvn spring-boot:run -Pproduction`.
+The default build targets Java 21, Maven 3.9+, Node.js 26, Vaadin 25.4.0, Spring Boot 4.2.1 and Leaflet4Vaadin 1.0.0. Until the new add-on is available from the Directory repository, place the matching add-on checkout beside this repository and install it locally.
 
-To run Integration Tests, execute `mvn verify -Pintegration-tests`.
+```sh
+mvn -B -ntp -f ../leaflet4vaadin/pom.xml clean install -Pdirectory
+mvn -B -ntp clean verify -Pproduction
+bash deploy/nas.sh --check-jar
+java -jar target/leaflet4vaadin-demo.jar
+```
 
-### Live Reload (optional)
+Open [localhost on port 8080](http://127.0.0.1:8080/). Use `PORT` to choose another port. The health endpoint at `/healthz` returns `leaflet4vaadin-ok`. To develop with frontend hot reload, use `mvn spring-boot:run` without the production profile.
 
-With live reload, you can see the results of your code changes immediately. 
-When you edit your Java code and recompile it, the application changes will be automatically reloaded and the browser is refreshed.
-This is done by leveraging [Spring Boot Developer Tools](https://docs.spring.io/spring-boot/docs/2.1.5.RELEASE/reference/html/using-boot-devtools.html). 
-To be able to see the changes in the browser tab, the page still needs to be reloaded. 
-That can also  be automated via a LiveReload browser extension. 
-One such extension for Google Chrome is [LiveReload](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei). 
-In Firefox, [LiveReload - Web extension](https://addons.mozilla.org/en-US/firefox/addon/livereload-web-extension/) can be used.
-You can find such similar extensions for other major browsers too.
-These extensions add an icon to your browser next to the address bar.
-To enable the extension, you should click that icon after you opened your application. 
+## Test and capture screenshots
 
-You can find more information at [Live Reload in Spring Boot Applications](https://vaadin.com/docs/flow/workflow/tutorial-spring-boot-live-reload.html) document.
+The Maven tests serialize real Flow component properties for the five scenes. The local fixture runs the add-on module against those properties with a simulated server. It is useful for checking Leaflet behavior independently of a running backend.
 
-## Structure
+```sh
+npm install --prefix e2e
+e2e/node_modules/.bin/playwright install chromium webkit
+FIXTURE_ONLY=1 node e2e/fixture.cjs
+node e2e/dom.cjs
+node e2e/fixture.cjs
+bash e2e/check.sh
+```
 
-Vaadin web applications are full-stack and include both client-side and server-side code in the same project.
+- `target/fixture.html` is a self-contained client preview. Its server commands are simulated. The OpenStreetMap switch requires a connection.
+- `target/gallery` contains fixture captures. `EXPORT_GALLERY=1 node e2e/dom.cjs` also produces map-only exports in `target/exports` with `rsvg-convert` installed.
+- `e2e/check.sh` verifies the production JAR, starts the server, waits for health, runs Chromium and mobile WebKit, then stops the process. The suite checks server round trips, taps, marker changes, zoom, layers and dialog stacking.
+- `target/screenshots` contains full UI captures from the live server. To test an existing deployment, set `DEMO_URL` and run `node e2e/live.cjs`.
+- The [workflow](.github/workflows/verify.yml) publishes test output and the verified production artifact. The add-on checkout is pinned to commit `b6cdc96`. Publish that commit first and update the pin when testing another build.
 
-| Directory | Description |
-| :--- | :--- |
-| `frontend/` | Client-side source directory |
-| &nbsp;&nbsp;&nbsp;&nbsp;`index.html` | HTML template |
-| &nbsp;&nbsp;&nbsp;&nbsp;`index.ts` | Frontend entrypoint |
-| &nbsp;&nbsp;&nbsp;&nbsp;`main-layout.ts` | Main layout Web Component (optional) |
-| &nbsp;&nbsp;&nbsp;&nbsp;`views/` | UI views Web Components (TypeScript / HTML) |
-| &nbsp;&nbsp;&nbsp;&nbsp;`styles/` | Styles directory (CSS) |
-| `src/main/java/<groupId>/` | Server-side source directory |
-| &nbsp;&nbsp;&nbsp;&nbsp;`Application.java` | Server entrypoint |
-| &nbsp;&nbsp;&nbsp;&nbsp;`AppShell.java` | application-shell configuration |
+## NAS deployment
 
-## More Information
+The [Compose service](deploy/compose.yaml) runs as a non-root user with a read-only filesystem. It exposes the application only on the host's `127.0.0.1:8917`. Use a host reverse proxy or a tunnel with access to host loopback. A proxy in a separate container has its own loopback address.
 
-- [Vaadin Flow](https://vaadin.com/flow) documentation
-- [Using Vaadin and Spring](https://vaadin.com/docs/v14/flow/spring/tutorial-spring-basic.html) article
-- [Quick Start Guide](https://vaadin.com/docs/v15/flow/typescript/quick-start-guide.html for Vaadin applications.
+1. Reserve `leaflet4vaadin.gaborkokeny.com` in the site's DNS and HTTPS routing. For a host Caddy process, adapt the [Caddy site block](deploy/Caddyfile.example). For a host tunnel, send only this hostname to `http://127.0.0.1:8917`. Preserve the standard forwarding headers and WebSocket upgrades.
+2. Build the production artifact and run the live tests. The SSH alias defaults to `nas` and can be overridden with `NAS_SSH`. The target needs Docker Compose v2 with `--wait`, `curl`, `sha256sum` and write access to `/volume2/docker/leaflet4vaadin`.
+3. Run `bash deploy/nas.sh`. It checks the frontend bundle and add-on, uploads the JAR and Compose file into a fresh release directory, verifies the checksum and starts the service. It restores the previous release on an origin health failure. It refuses to overwrite an unmanaged Compose project.
+4. Use `bash deploy/nas.sh --check-public` to verify HTTPS and the health and root responses independently. A public routing failure leaves the healthy origin in place. The script does not change DNS, firewall or proxy settings.
 
+The deploy script retains earlier release directories. To roll back manually, run `docker compose -p leaflet4vaadin -f releases/RELEASE/compose.yaml up -d --wait` from the NAS project directory, confirm origin health and repoint `current` to the matching relative `releases/RELEASE` path. Always verify public health afterwards.

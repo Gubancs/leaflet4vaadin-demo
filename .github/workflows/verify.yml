@@ -1,0 +1,51 @@
+name: Production demo
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: leaflet4vaadin-demo
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Gubancs/leaflet4vaadin
+          ref: b6cdc96ebb58702eac729cf56c7e3bab6a110828 # Leaflet4Vaadin 1.0.0 candidate
+          path: leaflet4vaadin
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: mvn -B -ntp -f leaflet4vaadin/pom.xml clean install -Pdirectory
+      - run: python3 leaflet4vaadin/scripts/check-directory.py
+      - run: mvn -B -ntp -f leaflet4vaadin-demo/pom.xml clean verify -Pproduction
+      - working-directory: leaflet4vaadin-demo
+        run: |
+          npm install --prefix e2e --no-audit --no-fund
+          e2e/node_modules/.bin/playwright install --with-deps chromium webkit
+          FIXTURE_ONLY=1 node e2e/fixture.cjs
+          node e2e/dom.cjs
+          node e2e/fixture.cjs
+          bash e2e/check.sh
+          docker compose -f deploy/compose.yaml config --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-verification
+          path: |
+            leaflet4vaadin-demo/target/screenshots
+            leaflet4vaadin-demo/target/server.log
+            leaflet4vaadin-demo/target/surefire-reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-demo
+          path: leaflet4vaadin-demo/target/leaflet4vaadin-demo.jar
