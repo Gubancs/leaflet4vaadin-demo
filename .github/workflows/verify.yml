@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Gubancs/leaflet4vaadin
-          ref: 4b266b5f0528772f5f08cdbbbf5128e0c485704e # Leaflet4Vaadin 1.0.0 candidate
+          ref: 7ebde86ffd1f75771de85efe6abd4ac6b2e04e72 # Leaflet4Vaadin 1.0.0 candidate
           path: leaflet4vaadin
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -79,8 +79,8 @@ jobs:
         run: |
           set -euo pipefail
           cp artifacts/verified-demo/leaflet4vaadin-demo.jar .
-          cp artifacts/directory-candidate/target/*-directory.zip .
-          (cd artifacts/demo-verification/screenshots && zip -q "$GITHUB_WORKSPACE/gallery.zip" *.png)
+          cp "$(find artifacts/directory-candidate -name '*-directory.zip' -type f -print -quit)" .
+          zip -q -j gallery.zip $(find artifacts/demo-verification -path '*/screenshots/*.png' -type f)
           sha256sum leaflet4vaadin-demo.jar leaflet4vaadin-1.0.0-directory.zip gallery.zip | tee SHA256SUMS
           gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Leaflet4Vaadin Playground 1.0.0" \

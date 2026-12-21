@@ -15,7 +15,7 @@ async function smoke(engine, mobile) {
     });
     page.setDefaultTimeout(12000);
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => errors.push(error.stack || error.message));
     page.on('console', msg => { if (msg.type()==='error') console.error(msg.text().slice(0,240)); });
     page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) errors.push(r.url()); });
     const button = name => page.getByRole('button',{name,exact:true});
