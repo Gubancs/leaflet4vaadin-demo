@@ -6,6 +6,19 @@ const url = process.env.DEMO_URL || 'http://127.0.0.1:8080';
 const output = 'target/screenshots';
 fs.mkdirSync(output, {recursive:true});
 
+// The zoom label changes before the server receives the resulting map events.
+// A previous load's networkidle state cannot tell us when these calls have completed.
+async function zoomAndWait(page, action, level) {
+  const reported = page.waitForEvent('requestfinished', request =>
+    new URL(request.url()).searchParams.get('v-r') === 'uidl'
+    && request.postData()?.includes('MOVE_END'));
+  await Promise.all([
+    reported,
+    action.click(),
+    page.getByText('Z ' + level, {exact:true}).waitFor()
+  ]);
+}
+
 async function smoke(engine, mobile) {
   const browser = await engine.launch();
   try {
@@ -15,7 +28,7 @@ async function smoke(engine, mobile) {
     });
     page.setDefaultTimeout(12000);
     const errors = [];
-    page.on('pageerror', error => errors.push(error.stack || error.message));
+    page.on('pageerror', error => errors.push(new URL(page.url()).pathname + ' ' + (error.stack || error.message)));
     page.on('console', msg => { if (msg.type()==='error') console.error(msg.text().slice(0,240)); });
     page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) errors.push(r.url()); });
     const button = name => page.getByRole('button',{name,exact:true});
@@ -94,12 +107,9 @@ async function smoke(engine, mobile) {
     await page.locator('canvas.leaflet-heatmap-layer').waitFor();
     await button('Toggle dark mode').click();
     await capture(mobile ? 'mobile-night' : 'heat');
-    await button('Zoom in').click();
-    await page.getByText('Z 16',{exact:true}).waitFor();
-    await button('Zoom out').click();
-    await page.getByText('Z 15',{exact:true}).waitFor();
-    // Finish the zoom event's Flow response before WebKit unloads the view.
-    await page.waitForLoadState('networkidle');
+    await zoomAndWait(page, button('Zoom in'), 16);
+    await zoomAndWait(page, button('Zoom out'), 15);
+    assert.deepEqual(errors, [], 'Playground errors before navigating to the editor');
     await page.goto(url + '/editor');
     const toolbar = page.locator('.leaflet-draw-toolbar').first();
     await toolbar.waitFor({timeout:15000});
