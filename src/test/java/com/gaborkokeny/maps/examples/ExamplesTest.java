@@ -16,9 +16,9 @@ import org.junit.jupiter.api.Test;
 
 /** Render and export the same source files developers can copy from the site. */
 class ExamplesTest {
-    @Test void allFiveExampleViewsCompileAndRender() throws IOException {
+    @Test void allSixExampleViewsCompileAndRender() throws IOException {
         var samples = new LinkedHashMap<String, Map<String, String>>();
-        for (Div view : List.of(new WalkView(), new PinsView(), new ZoneView(), new ClustersView(), new HeatView())) {
+        for (Div view : List.of(new WalkView(), new PinsView(), new ZoneView(), new ClustersView(), new HeatView(), new ToolsView())) {
             var type = view.getClass();
             var name = type.getAnnotation(Route.class).value();
             var map = assertInstanceOf(LeafletMap.class, view.getChildren().findFirst().orElseThrow());
@@ -33,7 +33,7 @@ class ExamplesTest {
             assertFalse(body.isBlank());
             samples.put(name, Map.of("name", file, "source", full, "snippet", body.stripTrailing().stripIndent().strip()));
         }
-        assertEquals(5, samples.size());
+        assertEquals(6, samples.size());
         Files.createDirectories(Path.of("target"));
         Files.writeString(Path.of("target/samples.json"), new Gson().toJson(samples));
     }

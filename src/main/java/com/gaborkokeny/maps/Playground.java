@@ -28,7 +28,7 @@ import java.util.Random;
 @Tag("map-playground")
 @JsModule("./playground.js")
 public final class Playground extends Component {
-    static final List<String> EXAMPLES = List.of("route", "markers", "geojson", "clusters", "heat");
+    static final List<String> EXAMPLES = List.of("route", "markers", "geojson", "clusters", "heat", "tools");
     static final LatLng CENTER = new LatLng(47.501, 19.041);
     private static final LatLngBounds EXTENT = new LatLngBounds(new LatLng(47.423, 18.921), new LatLng(47.579, 19.161));
     private static final String ACCENT = "#e94335";
@@ -45,6 +45,7 @@ public final class Playground extends Component {
     private String example = "route";
     private boolean streetMap;
     private int added;
+    private com.vaadin.flow.shared.Registration centerAction;
 
     public Playground() {
         var options = new DefaultMapOptions();
@@ -79,12 +80,27 @@ public final class Playground extends Component {
             map.clearBaseLayer();
             scene.add(new ImageOverlay("./maps/budapest.svg", EXTENT));
         }
+        map.setMarkerSearch("tools".equals(example));
+        map.setDrawingEnabled("tools".equals(example));
+        if (centerAction != null) {
+            centerAction.remove();
+            centerAction = null;
+        }
         switch (example) {
+            case "tools" -> {
+                addStops(scene, true);
+                centerAction = map.addContextAction("Center here", e -> map.panTo(e.getLatLng()));
+            }
             case "route" -> route(scene);
             case "markers" -> addStops(scene, true);
             case "geojson" -> districts(scene);
-            case "clusters" -> scene.add(new MarkerClusterGroup(samples().stream()
-                    .map(p -> pin(new Stop("Sample location", p), "", false)).toArray(Marker[]::new)));
+            case "clusters" -> {
+                var group = new MarkerClusterGroup(samples().stream()
+                    .map(p -> pin(new Stop("Sample location", p), "", false)).toArray(Marker[]::new));
+                group.setClusterIcon("#006d5b", 42);
+                group.setClusterRadius(68);
+                scene.add(group);
+            }
             case "heat" -> scene.add(new HeatLayer(samples(), 29));
             default -> throw new IllegalStateException(example);
         }

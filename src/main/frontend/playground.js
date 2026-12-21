@@ -7,6 +7,7 @@ const icons = {
   markers: '<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.8"/>',
   geojson: '<path d="m3 7 11-4 7 10-9 8-8-4Z"/><circle cx="3" cy="7" r="1"/><circle cx="21" cy="13" r="1"/><circle cx="12" cy="21" r="1"/>',
   clusters: '<circle cx="7" cy="8" r="4"/><circle cx="17" cy="6" r="2"/><circle cx="16" cy="16" r="5"/><circle cx="6" cy="18" r="2"/>',
+  tools: '<path d="M3 19 6 13 17 2 22 7 11 18 3 21Z M14 5l5 5"/>',
   heat: '<path d="M4 13c0-5 5-5 5-10 5 1 7 6 6 9 2-1 3-3 3-5 6 10-1 15-6 15a8 8 0 0 1-8-9z"/><path d="M9 20q-1-3 3-6 4 4 3 6"/>',
   code: '<path d="m7 6-6 6 6 6M17 6l6 6-6 6m-3-15-4 18"/>',
   moon: '<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>',
@@ -50,10 +51,21 @@ map.addLayers(zone, radius);`],
     `Marker[] markers = points.stream()
     .map(Marker::new)
     .toArray(Marker[]::new);
-map.addLayer(new MarkerClusterGroup(markers));`],
+var group = new MarkerClusterGroup(markers);
+group.setClusterIcon("#006d5b", 42);
+group.setClusterRadius(68);
+map.addLayer(group);`],
   heat: ['Heatmap', 'Activity hotspots', 'Explore the density of 300 simulated observations. Zoom in to separate nearby groups.',
     `var heat = new HeatLayer(points, 29);
-map.addLayer(heat);`]
+map.addLayer(heat);`],
+  tools: ['Tools', 'Measure a path', 'Search for Castle or right-click to center. Choose Line or Polygon, place points, finish and drag a handle.',
+    `map.setMarkerSearch(true);
+map.addContextAction("Center here", e -> map.panTo(e.getLatLng()));
+map.setDrawingEnabled(true);
+map.onDrawing(e -> {
+    var geometry = e.getDrawing().toGeoJson();
+    double metres = e.getDrawing().length();
+});`]
 };
 
 const project = 'https://github.com/Gubancs/leaflet4vaadin';

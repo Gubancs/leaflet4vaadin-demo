@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Gubancs/leaflet4vaadin
-          ref: b6cdc96ebb58702eac729cf56c7e3bab6a110828 # Leaflet4Vaadin 1.0.0 candidate
+          ref: 4b266b5f0528772f5f08cdbbbf5128e0c485704e # Leaflet4Vaadin 1.0.0 candidate
           path: leaflet4vaadin
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -27,6 +27,11 @@ jobs:
           node-version: '26'
       - run: mvn -B -ntp -f leaflet4vaadin/pom.xml clean install -Pdirectory
       - run: python3 leaflet4vaadin/scripts/check-directory.py
+      - name: Record published binary and source fingerprints
+        run: |
+          cd leaflet4vaadin
+          sha256sum target/*.jar target/*-directory.zip
+          unzip -p target/leaflet4vaadin-1.0.0.jar 'com/vaadin/addon/leaflet4vaadin/*.class' | sha256sum
       - uses: actions/upload-artifact@v4
         with:
           name: directory-candidate

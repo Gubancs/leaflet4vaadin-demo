@@ -21,7 +21,7 @@ class PlaygroundTest {
         for (String name : Playground.EXAMPLES) {
             view.selectExample(name, false);
             var state = new LinkedHashMap<String, String>();
-            for (String property : List.of("mapConfig", "mapLabels", "mapView", "mapLayers", "baseTiles")) {
+            for (String property : List.of("mapConfig", "mapLabels", "mapView", "mapLayers", "baseTiles", "mapTools")) {
                 state.put(property, map.getElement().getProperty(property));
             }
             var layers = JsonParser.parseString(state.get("mapLayers")).getAsJsonArray();
@@ -29,7 +29,7 @@ class PlaygroundTest {
             assertEquals(switch (name) {
                 case "route" -> 8;
                 case "geojson" -> 5;
-                case "markers" -> 6;
+                case "markers", "tools" -> 6;
                 default -> 2;
             }, layers.size());
             examples.put(name, state);

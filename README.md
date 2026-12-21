@@ -2,11 +2,11 @@
 
 Explore Budapest with [Leaflet4Vaadin](https://github.com/Gubancs/leaflet4vaadin). Every example runs against the same Flow component. Open **View Java code** to copy a short example, then try it in your own view.
 
-[Vaadin Directory](https://vaadin.com/directory/component/leaflet4vaadin) · [Java view](src/main/java/com/gaborkokeny/maps/Playground.java) · [Report a demo issue](https://github.com/Gubancs/leaflet4vaadin-demo/issues)
+[Sponsor](https://leaflet4vaadin.gaborkokeny.com/#sponsor) · [Release notes](https://leaflet4vaadin.gaborkokeny.com/#release-notes) · [Vaadin Directory](https://vaadin.com/directory/component/leaflet4vaadin) · [Java view](src/main/java/com/gaborkokeny/maps/Playground.java) · [Report a demo issue](https://github.com/Gubancs/leaflet4vaadin-demo/issues)
 
-**1.0.0 candidate** · [Interactive examples](https://gaborkokeny.com/leaflet4vaadin/#examples) · [Quickstart](https://gaborkokeny.com/leaflet4vaadin/#install)
+**1.0.0 candidate** · [Interactive examples](https://leaflet4vaadin.gaborkokeny.com/#examples) · [Quickstart](https://leaflet4vaadin.gaborkokeny.com/#install)
 
-The [website](site/index.html) and five copyable views use the same add-on component and Java scene data as the playground. The static NAS page runs the examples entirely in the browser. The production JAR serves the homepage at `/` and the server-backed Flow playground at `/playground`.
+The [website](site/index.html) and six copyable views use the same add-on component and Java scene data as the playground. The static NAS page runs the examples entirely in the browser. The production JAR serves the homepage at `/` and the server-backed Flow playground at `/playground`.
 
 | Example | Try this |
 | --- | --- |
@@ -14,6 +14,7 @@ The [website](site/index.html) and five copyable views use the same add-on compo
 | Markers | Drag a pin or tap the map to add one. Reset restores the landmarks. |
 | GeoJSON | Compare a sample Castle Hill polygon with three 220 m circles. |
 | Clustering | Zoom in on a cluster to reveal its individual markers. |
+| Map tools | Search for a landmark, center with a right-click, or draw and edit a measured line or polygon. |
 | Heatmap | Switch to night mode and inspect the same 300 simulated observations. |
 
 The default basemap is a local [illustration](src/main/resources/META-INF/resources/maps/budapest.svg). Export the current illustrated map as a PNG. Switching to OpenStreetMap requests external tiles and disables export. The sample walk and boundaries are illustrative and unsuitable for navigation.
@@ -33,7 +34,7 @@ Open [localhost on port 8080](http://127.0.0.1:8080/). Use `PORT` to choose anot
 
 ## Test and capture screenshots
 
-The Maven tests serialize real Flow component properties for the five scenes. The local fixture runs the add-on module against those properties with a simulated server. It is useful for checking Leaflet behavior independently of a running backend.
+The Maven tests serialize real Flow component properties for the six scenes. The local fixture runs the add-on module against those properties with a simulated server. It is useful for checking Leaflet behavior independently of a running backend.
 
 ```sh
 npm install --prefix e2e

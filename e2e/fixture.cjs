@@ -19,7 +19,7 @@ if (fs.existsSync(svg)) {
   for (const scene of Object.values(scenes)) scene.mapLayers = scene.mapLayers.replace('./maps/budapest.svg', uri);
 }
 css.push(read('src/main/frontend/playground.css'));
-scripts.push('(() => {' + code(addon + 'leaflet-map.js') + '})();');
+scripts.push('(() => {' + code(addon + 'map-tools.js').replace('export function','function') + '\n' + code(addon + 'leaflet-map.js') + '})();');
 scripts.push(code('src/main/frontend/export-map.js').replace('export async', 'async'));
 scripts.push('(() => {' + code('src/main/frontend/playground.js') + '})();');
 const fixture = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

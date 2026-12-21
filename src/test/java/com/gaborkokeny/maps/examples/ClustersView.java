@@ -39,6 +39,8 @@ public class ClustersView extends Div {
                 .toArray(Marker[]::new);
 
         var group = new MarkerClusterGroup(pins);
+        group.setClusterIcon("#006d5b", 42);
+        group.setClusterRadius(68);
         map.addLayer(group);
         add(map);
     }

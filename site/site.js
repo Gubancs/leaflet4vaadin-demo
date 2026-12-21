@@ -10,6 +10,7 @@
     markers: ['Drop a pin','Tap the map to add a marker, then drag it.','Map click · draggable markers'],
     geojson: ['Castle Hill','Select the polygon or a circle to inspect it.','Longitude first · GeoJSON'],
     clusters: ['Explore clusters','Select a cluster to reveal its markers.','300 points · generated in Java'],
+    tools: ['Draw & measure','Find Castle, right-click to center or draw and drag the vertices.','Local search · GeoJSON output'],
     heat: ['Activity hotspots','Zoom in to separate nearby groups.','300 points · same data as clusters']
   };
   const maps = new Map();
@@ -43,7 +44,7 @@
         }
       }
     } else layers = specs;
-    Object.assign(el, {mapConfig:JSON.stringify(config),mapLabels:scene.mapLabels,
+    Object.assign(el, {mapTools:scene.mapTools,mapConfig:JSON.stringify(config),mapLabels:scene.mapLabels,
       mapView:JSON.stringify(view),mapLayers:JSON.stringify(specs),baseTiles:'null'});
   }
   for (const el of [cover,demo]) {
@@ -72,6 +73,14 @@
     if (target && type === 'DRAG_END') target.point = {lat,lng};
     $('#status').textContent = (type === 'DRAG_END' ? 'Pin moved' : (target?.title || tips[active][0])) +
         ' · ' + lat.toFixed(5) + ', ' + lng.toFixed(5) + (count===40 ? ' · Reset to add pins' : '');
+  });
+  demo.addEventListener('leaflet-action', ({detail:{lat,lng}}) => {
+    maps.get(demo).panTo([lat,lng],{animate:false});
+    $('#status').textContent = 'Centered · ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
+  });
+  demo.addEventListener('leaflet-drawing', ({detail:{kind,coordinates}}) => {
+    $('#status').textContent = kind === 'CLEAR' ? 'Sketch cleared' :
+      (kind === 'LINE' ? 'Line' : 'Polygon') + ' · ' + coordinates.length + ' vertices · Drag a point to edit';
   });
   function colorize(el, raw) {
     const tokens = /("""[\s\S]*?"""|"(?:\\.|[^"\\])*"|\/\/[^\n]*|\b(?:new|var|int|if|for|public|return|class|extends|import|package)\b|@Route|\b[A-Z]\w*\b|\b\d+(?:\.\d+)?\b|<\/?[\w]+>)/g;
@@ -135,7 +144,7 @@
     expand.setAttribute('aria-pressed',String(enabled));
     expand.title = enabled ? 'Close large map' : 'Expand map';
     expand.setAttribute('aria-label',expand.title);
-    all('.mast,.hero,.section-head,.switcher,.workbench .editor,.start,.faq,.footer').forEach(el=>el.inert=enabled);
+    all('.mast,.hero,.highlights,.support,.section-head,.switcher,.workbench .editor,.start,.faq,.footer').forEach(el=>el.inert=enabled);
     demo.resizeMap();
     expand.focus({preventScroll:true});
   }
@@ -154,15 +163,39 @@
       if(document.body.classList.contains('expanded')) enlarge(false);
     }
   });
+  if (!standalone && location.protocol !== 'file:') {
+    $('#editor-link').href = './editor';
+    $('#editor-link').firstChild.textContent = 'Open Leaflet.draw editor ';
+  }
   if (standalone || location.protocol === 'file:') {
     $('#playground').href = '#examples';
     $('#playground').firstChild.textContent = 'Open full map ';
     $('#playground').onclick = event => {event.preventDefault();enlarge(true);};
   }
   $('a[href="#migration"]').onclick=()=>$('#migration').open=true;
-  if (location.hash==='#migration') $('#migration').open=true;
+  function navigate() {
+    const key = location.hash.slice(1);
+    const notes = key === 'release-notes';
+    document.body.classList.toggle('show-notes', notes);
+    document.title = notes ? 'Release notes · Leaflet4Vaadin' : 'Leaflet4Vaadin — Interactive maps for Vaadin Flow';
+    const link = $('#navlinks a[href="#release-notes"]');
+    if (notes) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+    if (key === 'migration' || key === 'popup') $('#'+key).open = true;
+    const example = Object.hasOwn(samples,key);
+    if (example) choose(key);
+    const target = document.getElementById(example ? 'examples' : key);
+    if (notes || key === 'top') window.scrollTo?.(0,0);
+    else target?.scrollIntoView?.({block:'start'});
+    if (!notes) { cover.resizeMap(); demo.resizeMap(); }
+  }
+  window.addEventListener('hashchange', navigate);
+  all('.highlights a, .notes a').forEach(a => a.addEventListener('click', () => {
+    if (a.hash && a.hash === location.hash) navigate();
+  }));
   fileLink($('#starter-file'),samples.route);
   colorize($('#maven'),$('#maven').textContent);
   load(cover,'route');
   choose('route');
+  navigate();
 })();

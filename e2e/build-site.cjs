@@ -18,6 +18,9 @@ for (const scene of Object.values(scenes)) {
   scene.mapLayers = JSON.stringify(layers);
 }
 const paths = {
+  heart:'M12 21 3 12C-2 5 6-1 12 6c6-7 14-1 9 6Z',
+  pen:'M3 19 6 13 17 2 22 7 11 18 3 21Z M14 5l5 5',
+  search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
   arrow:'M4 12h16m-7-7 7 7-7 7', out:'M5 19 19 5M6 5h13v13',
   menu:'M3 6h18M3 12h18M3 18h18', pin:'M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   area:'M3 7l11-4 7 10-9 8-8-4Z M8 12l5-3 3 4-5 3Z',
@@ -44,7 +47,7 @@ const licenses = libs.map(name => readDist(name+'/'+(name==='leaflet.markerclust
 const scripts = [
   readDist('leaflet/dist/leaflet.js'), readDist('leaflet.markercluster/dist/leaflet.markercluster.js'),
   readDist('leaflet.heat/dist/leaflet-heat.js'),
-  '(() => {\n'+read(addon+'leaflet-map.js').replace(/^import .*$/gm,'')+'\n})();',read('site/site.js')
+  '(() => {\n'+read(addon+'map-tools.js').replace('export function','function')+'\n'+read(addon+'leaflet-map.js').replace(/^import .*$/gm,'')+'\n})();',read('site/site.js')
 ].map(js=>'<script>\n'+js.replace(/^\/\/# sourceMappingURL=.*/gm,'').replace(/<\/script/gi,'<\\/script')+'\n</script>').join('\n');
 const template = read('site/index.html').replaceAll('@@LOGO@@',logo)
   .replace('@@FAVICON@@','data:image/svg+xml;base64,'+Buffer.from(logo).toString('base64'))
