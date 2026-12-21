@@ -15,6 +15,7 @@ async function smoke(engine, mobile) {
     });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    page.on('console', msg => { if (msg.type()==='error') console.error(msg.text().slice(0,240)); });
     page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) errors.push(r.url()); });
     const button = name => page.getByRole('button',{name,exact:true});
     const pins = page.locator('.l4v-pin');
@@ -34,7 +35,13 @@ async function smoke(engine, mobile) {
     await page.locator('#demo-map canvas').waitFor();
     await page.getByRole('link',{name:'Open playground'}).click();
     await page.waitForURL('**/playground');
-    await pins.nth(4).waitFor();
+    try {
+      await pins.nth(4).waitFor();
+    } catch (error) {
+      console.error(page.url(), errors, (await page.locator('body').innerText()).slice(0,800));
+      await page.screenshot({path:output + '/playground-failure.png'});
+      throw error;
+    }
     assert.equal(await pins.count(),5);
     assert.equal(await page.locator('leaflet-map').count(),1);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));

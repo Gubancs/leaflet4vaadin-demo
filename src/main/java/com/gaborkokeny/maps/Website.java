@@ -12,7 +12,8 @@ import java.net.URI;
 /** Serve the marketing page without allocating a Vaadin session. */
 @RestController
 public final class Website {
-    @GetMapping(value = "/", produces = "text/html;charset=UTF-8")
+    // Flow bootstraps and synchronizes the UI via requests to the context root with v-r.
+    @GetMapping(value = "/", params = "!v-r", produces = "text/html;charset=UTF-8")
     public ResponseEntity<Resource> index() {
         var page = new ClassPathResource("marketing/index.html");
         if (!page.exists()) {
