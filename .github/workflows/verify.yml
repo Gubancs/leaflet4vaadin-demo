@@ -62,3 +62,27 @@ jobs:
         with:
           name: verified-demo
           path: leaflet4vaadin-demo/target/leaflet4vaadin-demo.jar
+  publish-demo:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && github.repository == 'Gubancs/leaflet4vaadin-demo'
+    needs: demo
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish the tested demo and gallery for NAS deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp artifacts/verified-demo/leaflet4vaadin-demo.jar .
+          cp artifacts/directory-candidate/target/*-directory.zip .
+          (cd artifacts/demo-verification/screenshots && zip -q "$GITHUB_WORKSPACE/gallery.zip" *.png)
+          sha256sum leaflet4vaadin-demo.jar leaflet4vaadin-1.0.0-directory.zip gallery.zip | tee SHA256SUMS
+          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Leaflet4Vaadin Playground 1.0.0" \
+            --notes "Vaadin Flow 25 playground with six interactive examples, a Leaflet.draw editor and a developer guide. Run the JAR with Java 21 and visit /playground. The accompanying add-on build is a Directory submission candidate." \
+            leaflet4vaadin-demo.jar leaflet4vaadin-1.0.0-directory.zip gallery.zip SHA256SUMS
